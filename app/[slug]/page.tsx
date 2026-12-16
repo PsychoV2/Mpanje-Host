@@ -4,16 +4,21 @@ import { Check } from "lucide-react";
 import Pricing from "@/components/Pricing";
 import { Button, Faq, PageHero, Section } from "@/components/Ui";
 import { services } from "@/config/site";
+
 const pages = services.filter((s) => s.slug !== "domains");
 export const dynamicParams = false;
 export const generateStaticParams = () => pages.map((s) => ({ slug: s.slug }));
 type Props = { params: Promise<{ slug: string }> };
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = pages.find((p) => p.slug === (await params).slug);
+  const { slug } = await params;
+  const s = pages.find((p) => p.slug === slug);
   return s ? { title: s.title, description: s.summary } : {};
 }
+
 export default async function ServicePage({ params }: Props) {
-  const s = pages.find((p) => p.slug === (await params).slug);
+  const { slug } = await params;
+  const s = pages.find((p) => p.slug === slug);
   if (!s) notFound();
   const showPricing = ["shared-hosting", "wordpress-hosting"].includes(s.slug);
   return (
