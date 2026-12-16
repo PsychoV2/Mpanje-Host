@@ -2,8 +2,8 @@ import { Cloud, Globe, Mail, Server, LayoutTemplate, Layers } from "lucide-react
 import type { Plan, Service } from "@/types";
 
 export const site = {
-  name: "Mitambo Hosting Services",
-  short: "Mitambo",
+  name: "Mpanje Host",
+  short: "Mpanje",
   description: "Reliable, affordable and scalable web hosting solutions for individuals, developers and businesses in Malawi and beyond.",
   location: "Malawi",
 };

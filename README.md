@@ -1,4 +1,4 @@
-# Mitambo Hosting Platform (Milestone 1: public website)
+# Mpanje Host Platform (Milestone 1: public website)
 
 Next.js App Router + TypeScript + Tailwind CSS + lucide-react.
 
