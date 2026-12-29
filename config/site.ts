@@ -9,7 +9,7 @@ export const site = {
 };
 
 /** Leave a value empty until you have a real one. Empty values show "not configured yet". */
-export const contact = { email: "", whatsapp: "", phone: "", supportHours: "" };
+export const contact = { email: "kalulukhama5@gmail.com", whatsapp: "+265997681231", phone: "", supportHours: "" };
 
 export const pricing = { currency: "MWK", isSample: true };
 
