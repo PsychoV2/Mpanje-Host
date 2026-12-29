@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import Pricing from "@/components/Pricing";
+import VpsPlans from "@/components/VpsPlans";
+import EmailPlans from "@/components/EmailPlans";
 import { Button, Faq, PageHero, Section } from "@/components/Ui";
 import { services } from "@/config/site";
 
@@ -27,7 +29,7 @@ export default async function ServicePage({ params }: Props) {
       <Section title="What to expect" intro="Planned features. Final specifications will be confirmed before launch.">
         <ul className="grid gap-3 sm:grid-cols-2">{s.points.map((p) => <li key={p} className="flex gap-2"><Check className="h-5 w-5 text-navy-2" aria-hidden />{p}</li>)}</ul>
       </Section>
-      {showPricing ? <Section title="Packages" tone="mist"><Pricing /></Section> : <Section title="Pricing" tone="mist"><p className="text-slate-600">Pricing for this service is not published yet. Contact us for details.</p></Section>}
+      {showPricing ? <Section title="Packages" tone="mist"><Pricing /></Section> : s.slug === "business-email" ? <Section title="Email plans" tone="mist"><EmailPlans /></Section> : s.slug === "vps-hosting" ? <Section title="VPS plans" tone="mist"><VpsPlans /></Section> : <Section title="Pricing" tone="mist"><p className="text-slate-600">Pricing for this service is not published yet. Contact us for details.</p></Section>}
       <Section title="Questions"><Faq /></Section>
     </>
   );
